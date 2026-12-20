@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SERVEXA</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 820px; margin: 40px auto; padding: 0 16px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <h1>SERVEXA</h1>
+  <div id="projects">Loading...</div>
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+    const supabase = createClient(
+      'https://pihksvqxfpofvmpkuwdf.supabase.co',
+      'sb_publishable_bao0X53P_B-o-lq-DIzTHA_cc6SUZ_1);
+    const el = document.getElementById('projects');
+    const { data, error } = await supabase.from('projects').select('*');
+    if (error) { el.textContent = error.message; }
+    else { el.innerHTML = data.map(p => `<div class="card"><h3>${p.title}</h3><p>${p.description ?? ''}</p></div>`).join(''); }
+  </script>
+</body>
+</html>
